@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Surprise For You ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary-color: #ff4b4b;
+            --glass-bg: rgba(255, 255, 255, 0.15); /* Thoda lighter for performance */
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-color: #fff;
+            --glow-color: rgba(255, 105, 180, 0.8);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #1a1a1a; 
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-color);
+            position: relative;
+        }
+
+        /* Background Overlay */
+        .bg-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #ffd1ff, #a18cd1);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            z-index: -2;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Text Glow Effect (Lightweight) */
+        .text-glow {
+            text-shadow: 0 0 10px var(--glow-color);
+        }
+
+        /* Intro Screen */
+        #intro-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: opacity 1s ease;
+        }
+
+        #intro-screen h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px #ff4b4b;
+        }
+
+        .start-btn {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            background: #ff4b4b;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 75, 75, 0.6);
+            animation: pulse 2s infinite;
+        }
+
+        /* Main Card */
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px); /* Reduced blur for performance */
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            padding: 2rem;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: none; 
+            position: relative;
+            z-index: 10;
+            animation: floatUp 1s ease forwards;
+        }
+
+        @keyframes floatUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Wish Page Overlay */
+        #wish-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(15px);
+            z-index: 2000;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .badge {
+            background: rgba(255,255,255,0.9);
+            color: #333;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin: 5px 0 15px 0;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .theme-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid rgba(255,255,255,0.8);
+            object-fit: cover;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .msg-box {
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            min-height: 50px; 
+            text-shadow: 0 0 8px rgba(255, 192, 203, 0.4);
+        }
+
+        /* Buttons */
+        .actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+        }
+
+        .btn-row {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 30px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            outline: none;
+        }
+
+        .btn:active { transform: scale(0.95); }
+
+        .btn-yes {
+            background: #fff;
+            color: #ff4b4b;
+            box-shadow: 0 4px 15px rgba(255,255,255,0.3);
+        }
+
+        .btn-no {
+            background: rgba(0,0,0,0.5);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-wish-link {
+            background: transparent;
+            color: #ffd700;
+            border: 1px solid #ffd700;
+            font-size: 0.9rem;
+            padding: 8px 20px;
+            margin-top: 5px;
+        }
+
+        .btn-final-wish {
+            background: linear-gradient(45deg, #FFD700, #FDB931);
+            color: #333;
+            font-size: 1.3rem;
+            padding: 15px 40px;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        /* Timer */
+        .timer-container {
+            margin-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 10px;
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        /* Falling Hearts */
+        .heart {
+            position: absolute;
+            top: -10vh;
+            font-size: 1.5rem;
+            animation: fall linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop></audio>
+
+    <div class="bg-overlay"></div>
+
+    <div id="intro-screen">
+        <h2 class="text-glow">Hey Special One...</h2>
+        <p style="color: #ddd; margin-bottom: 30px;">Turn up your volume 🔊</p>
+        <button class="start-btn" onclick="startExperience()">Tap to Open ❤️</button>
+    </div>
+
+    <div class="card" id="main-card">
+        <div class="badge" id="day-name">Loading...</div>
+        <h1 id="day-title" class="text-glow">Hello</h1>
+        <img id="day-img" src="" class="theme-img" alt="Theme Image">
+        
+        <div class="msg-box">
+            <span id="typewriter-text" class="text-glow"></span>
+        </div>
+
+        <div class="actions" id="action-area">
+            </div>
+
+        <div class="timer-container">
+            <div>✨ Next surprise in:</div>
+            <div class="timer" id="countdown">00:00:00</div>
+        </div>
+    </div>
+
+    <div id="wish-overlay">
+        <h1 class="text-glow" style="font-size: 2.5rem; color: #ffd700;">Make A Wish ✨</h1>
+        <p class="text-glow" style="font-size: 1.2rem; max-width: 80%; margin: 20px auto; line-height: 1.6;">
+            Bolo Beautiful, is Valentine kya chahiye tumhe? <br>
+            Tumhari har wish mere liye command hai.<br> 
+            Bas button daba kar bata do! ❤️
+        </p>
+        <button class="btn btn btn-final-wish" onclick="sendWish()">Your Wish? 🧞‍♂️</button>
+        <button onclick="closeWish()" style="margin-top: 30px; background:none; border:none; color:#fff; text-decoration:underline;">Close</button>
+    </div>
+
+    <script>
+        /* --- CONFIGURATION --- */
+        const MY_PHONE = "918529637673"; 
+
+        /* --- MUSIC LINKS --- */
+        // 1. Normal Days (7-13 Feb)
+        const MUSIC_NORMAL = "https://www.dropbox.com/scl/fi/hlvz7e93g2x9rx5s1moca/BGM-WEEK-2.mp3?rlkey=fqyrjs28k0hxwpbxf7fipk0qs&raw=1";
+        // 2. Valentine Day (14 Feb) - NEW LINK
+        const MUSIC_SPECIAL = "https://www.dropbox.com/scl/fi/gta06gvp2kccjmxktnhea/week-music-2.mp3?rlkey=q0ual82cc7it9j3u99qfswind&raw=1";
+
+        /* --- DATA STORE --- */
+        const weekData = {
+            7: { 
+                day: "Rose Day 🌹",
+                title: "For My Rose",
+                msg: "Phool to bohot dekhe hain, par tum jaisa koi nahi. Tumhari smile ke aage sab feeke hain. Happy Rose Day!",
+                img: "https://www.dropbox.com/scl/fi/4kfjltcnbw20s5619ok3z/grok_image_1770382802955.jpg?rlkey=cnytkfno4rf2osdo8glsj2wa5&st=r05yo4v2&dl=1",
+                theme: "linear-gradient(45deg, #ff9a9e, #fecfef)",
+                wa: "Happy Rose Day! 🌹 I accepted your digital rose!"
+            },
+            8: { 
+                day: "Propose Day 💍",
+                title: "A Confession...",
+                msg: "Aaj dil ki baat kehne ka din hai. I don't need the whole world, I just need you. Will you be mine forever?",
+                img: "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=600&q=80",
+                theme: "linear-gradient(120deg, #fccb90 0%, #d57eeb 100%)",
+                wa: "Yes! Happy Propose Day! 💍"
+            },
+            9: { 
+                day: "Chocolate Day 🍫",
+                msg: "Zindagi ki kadwahat mitane ke liye tumhari ek smile hi kaafi hai, par aaj ke liye chocolate bhi chalegi!",
+                img: "https://images.unsplash.com/photo-1548907040-4baa42d10919?q=80&w=600&auto=format&fit=crop",
+                theme: "linear-gradient(to top, #cfd9df 0%, #e2ebf0 100%)",
+                wa: "Happy Chocolate Day! 🍫 Where is my real chocolate?"
+            },
+            10: { 
+                day: "Teddy Day 🧸",
+                msg: "Sending you a virtual teddy to hug when I'm not there. You are my cutest teddy bear!",
+                img: "https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=600&q=80",
+                theme: "linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%)",
+                wa: "Happy Teddy Day! 🧸 Hugs!"
+            },
+            11: { 
+                day: "Promise Day 🤞",
+                msg: "I promise to be your biggest cheerleader, your safe place, and your annoyance forever.",
+                img: "https://www.dropbox.com/scl/fi/twn180ermyw4cfc7g87k0/1770383024447.png?rlkey=9u9kbad2u39l4xg28jxxip3u5&st=va5dw4cf&dl=1",
+                theme: "linear-gradient(to right, #43e97b 0%, #38f9d7 100%)",
+                wa: "Happy Promise Day! 🤞 Promise locked."
+            },
+            12: { 
+                day: "Hug Day 🤗",
+                msg: "Sometimes, just a hug can fix everything. Sending you the tightest, warmest virtual hug right now.",
+                img: "https://www.dropbox.com/scl/fi/p8r9jc7be586fraoj77zs/IMG_20260207_183945.jpg?rlkey=1quhxhevro562m6wevft3l9o7&st=3dxpdxji&dl=1",
+                theme: "linear-gradient(to top, #ff9a9e 0%, #fecfef 99%, #fecfef 100%)",
+                wa: "Happy Hug Day! 🤗"
+            },
+            13: { 
+                day: "Kiss Day 💋",
+                msg: "Your presence is the sweetest thing in my life. Sending you lots of love and kisses today.",
+                img: "https://www.dropbox.com/scl/fi/hudso0fe8pvas6188ro6x/IMG_20260207_184000.jpg?rlkey=kajpprax33h6g4egbcqlfcdqn&st=ew5h4154&dl=1",
+                theme: "linear-gradient(to top, #fbc2eb 0%, #a6c1ee 100%)",
+                wa: "Happy Kiss Day! 💋"
+            },
+            14: { 
+                day: "Valentine's Day ❤️",
+                title: "My Valentine",
+                // SPECIAL FLIRT MESSAGE
+                msg: "Log kehte hain Valentine's Day saal mein ek baar aata hai, par meri maano toh tumhe ek baar dekh kar hi mera pura saal Valentine ban jata hai. Tumhari aankhon mein itni gehrayi hai ki agar main ek baar dooba, toh rescue team ko bhi resign karna padega. Wese toh main kafi busy rehta hoon, par tumhare liye 24 ghante 'available' rehne ka contract sign karne ko taiyar hoon. Toh kya kehti ho? Banogi meri Valentine? Ki phir seedha ghar par rishta lekar aaun? 😉",
+                img: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80",
+                theme: "linear-gradient(to top, #ff0844 0%, #ffb199 100%)",
+                // Message for YES Button
+                wa: "Yes! I accept your proposal! ❤️ Roka kab karna hai? 😉" 
+            }
+        };
+
+        let currentWaMsg = "";
+
+        /* --- LOGIC --- */
+        function startExperience() {
+            const now = new Date();
+            const month = now.getMonth();
+            const date = now.getDate();
+            
+            // Testing Date (Uncomment to test 14 Feb)
+            // const month = 1; const date = 14; 
+
+            // SELECT MUSIC BASED ON DATE
+            const audio = document.getElementById('bg-music');
+            if(month === 1 && date === 14) {
+                audio.src = MUSIC_SPECIAL; // 14 Feb Link
+            } else {
+                audio.src = MUSIC_NORMAL; // Normal Link
+            }
+            
+            audio.volume = 0.6;
+            audio.play().catch(e => console.log("Audio needed user interaction"));
+
+            document.getElementById('intro-screen').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('intro-screen').style.display = 'none';
+                document.getElementById('main-card').classList.add('show-card'); // Use .show-card
+                document.getElementById('main-card').style.display = 'block'; // Ensure display is block
+                
+                loadTodayContent(month, date);
+                startHeartRain();
+                startTimer();
+            }, 1000);
+        }
+
+        function loadTodayContent(month, date) {
+            // Default Data
+            let data = {
+                day: "Welcome",
+                title: "Hey Beautiful",
+                msg: "Valentine Week abhi shuru nahi hua, but you are special everyday! ❤️",
+                img: "https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?auto=format&fit=crop&w=600&q=80",
+                theme: "linear-gradient(45deg, #85ffbd 0%, #ffffb0 100%)",
+                wa: "Hey! Just checking the site!"
+            };
+
+            if (month === 1 && date >= 7 && date <= 14) {
+                if(weekData[date]) data = weekData[date];
+            }
+
+            // Update DOM
+            document.getElementById('day-name').innerText = data.day;
+            document.getElementById('day-title').innerText = data.title;
+            document.getElementById('day-img').src = data.img;
+            document.body.style.background = data.theme;
+            currentWaMsg = data.wa;
+
+            typeWriter(data.msg, 'typewriter-text');
+
+            // Button Logic
+            const actionArea = document.getElementById('action-area');
+            actionArea.innerHTML = ''; 
+
+            if (date === 14 && month === 1) {
+                // --- 14 FEB SPECIAL SETUP ---
+                
+                // 1. Only YES Button (No 'No' Button)
+                const btnRow = document.createElement('div');
+                btnRow.className = 'btn-row';
+                
+                const yesBtn = document.createElement('button');
+                yesBtn.className = 'btn btn-yes';
+                yesBtn.innerText = "Yes, I will! ❤️";
+                yesBtn.style.width = "100%"; // Full width for emphasis
+                yesBtn.onclick = () => sendWhatsApp(currentWaMsg);
+                
+                btnRow.appendChild(yesBtn);
+                actionArea.appendChild(btnRow);
+
+                // 2. Make A Wish Button (Triggers Overlay)
+                const wishLink = document.createElement('button');
+                wishLink.className = 'btn btn-wish-link';
+                wishLink.innerHTML = "Make a Wish ✨";
+                wishLink.onclick = openWishPage;
+                actionArea.appendChild(wishLink);
+
+            } else {
+                // --- 7-13 FEB NORMAL SETUP ---
+                const btnRow = document.createElement('div');
+                btnRow.className = 'btn-row';
+
+                const yesBtn = document.createElement('button');
+                yesBtn.className = 'btn btn-yes';
+                yesBtn.innerText = "Yes ❤️";
+                yesBtn.onclick = () => sendWhatsApp(currentWaMsg);
+
+                const noBtn = document.createElement('button');
+                noBtn.className = 'btn btn-no';
+                noBtn.id = 'no-btn';
+                noBtn.innerText = "No 😤";
+                noBtn.onmouseover = moveButton;
+                noBtn.onclick = moveButton;
+
+                btnRow.appendChild(yesBtn);
+                btnRow.appendChild(noBtn);
+                actionArea.appendChild(btnRow);
+            }
+        }
+
+        /* --- WISH PAGE FUNCTIONS --- */
+        function openWishPage() {
+            document.getElementById('wish-overlay').style.display = 'flex';
+        }
+        
+        function closeWish() {
+            document.getElementById('wish-overlay').style.display = 'none';
+        }
+
+        function sendWish() {
+            // Special Wish Message
+            const msg = "Meri wish ye hai ki... (Type your wish here) ✨";
+            const url = `https://wa.me/${MY_PHONE}?text=${encodeURIComponent(msg)}`;
+            window.location.href = url;
+        }
+
+        /* --- UTILITIES --- */
+        function typeWriter(text, elementId) {
+            let i = 0;
+            const elem = document.getElementById(elementId);
+            elem.innerHTML = "";
+            function type() {
+                if (i < text.length) {
+                    elem.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, 30); 
+                }
+            }
+            type();
+        }
+
+        function moveButton() {
+            const btn = document.getElementById('no-btn');
+            if(!btn) return;
+            const x = (Math.random() - 0.5) * 150; 
+            const y = (Math.random() - 0.5) * 150;
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        function sendWhatsApp(msg) {
+            const url = `https://wa.me/${MY_PHONE}?text=${encodeURIComponent(msg)}`;
+            window.location.href = url;
+        }
+
+        function startTimer() {
+            setInterval(() => {
+                const now = new Date();
+                const tomorrow = new Date(now);
+                tomorrow.setDate(tomorrow.getDate() + 1);
+                tomorrow.setHours(0, 0, 0, 0);
+                const diff = tomorrow - now;
+                const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const m = Math.floor((diff / (1000 * 60)) % 60);
+                const s = Math.floor((diff / 1000) % 60);
+                document.getElementById('countdown').innerText = 
+                    `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+                
+                if (h === 0 && m === 0 && s === 0) location.reload();
+            }, 1000);
+        }
+
+        function startHeartRain() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = ['❤️', '🌹', '✨', '💖'][Math.floor(Math.random() * 4)];
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+                document.body.appendChild(heart);
+                setTimeout(() => { heart.remove(); }, 5000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
